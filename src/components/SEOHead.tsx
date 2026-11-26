@@ -8,6 +8,7 @@ interface SEOHeadProps {
   ogImage?: string;
   preloadImage?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 export default function SEOHead({
@@ -17,6 +18,7 @@ export default function SEOHead({
   ogImage,
   preloadImage,
   jsonLd,
+  noindex,
 }: SEOHeadProps) {
   const fullCanonical = `${SITE_URL}${canonical}`;
   const image = ogImage ?? `${SITE_URL}/og-default.jpg`;
@@ -27,6 +29,8 @@ export default function SEOHead({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={fullCanonical} />
+
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
 

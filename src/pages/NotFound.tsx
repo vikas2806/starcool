@@ -10,6 +10,7 @@ export default function NotFound() {
         title="Page Not Found | Star Cool Appliance Repairs Mumbai"
         description="The page you requested was not found. Star Cool provides fast doorstep appliance repair for ACs, fridges, washing machines, and microwaves in Mumbai."
         canonical="/404"
+        noindex
       />
       <Navbar />
       <main className="pt-20 min-h-[70vh] flex items-center justify-center bg-gray-50 max-w-full overflow-hidden">
